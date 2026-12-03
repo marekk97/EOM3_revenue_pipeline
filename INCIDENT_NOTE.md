@@ -13,10 +13,31 @@ Copy the block below once for every fault you fixed.
 
 ### Fault 1
 
-- **Symptom:** what someone saw, and which message it explains.
-- **Root cause:** the file and function, and why the code gave the wrong result.
-- **Fix:** what you changed.
-- **Prevention:** a test, a check or a habit that would catch this next time.
+- **Symptom:** every figure in the table is double what it was yesterday.
+- **Root cause:** in load.py the rows were appended not replaced
+- **Fix:** Changed df.to_sql(table, conn, schema=schema, if_exists="replace", index=False) to if_exists = "replace
+- **Prevention:** run pipeline twice and see if anything doubles
+
+### Fault 2
+
+- **Symptom:** Figures did not match
+- **Root cause:** extracted data has had wrongly specified dates for conditions, not counting every payment in the last day
+- **Fix:** Changed end date to 2007-05-01 and comparison sign to < instead of <=
+- **Prevention:** Always put end date which is after the last date you want and do not put equal sign
+
+### Fault 3
+
+- **Symptom:** extracting the payments data resulted in 
+- **Root cause:** clean_payments function dropped all rows with NAs and therefore also those records, which were unreturned
+- **Fix:** changed to drop NAs only in specific columns
+- **Prevention:** Specify always which columns to look for NAs
+
+### Fault 4
+
+- **Symptom:** extracting the payments data resulted in 
+- **Root cause:** clean_targets wrongly parsed the store id
+- **Fix:** changed the regex to detect one or more digits and turn it to integer
+- **Prevention:** Design regex with multiple formats in mind
 
 ## Checks after the fixes
 

@@ -6,7 +6,7 @@ import pandas as pd
 
 def clean_payments(payments: pd.DataFrame) -> pd.DataFrame:
     """Remove incomplete and repeated rows, then add the month and an unreturned flag."""
-    payments = payments.dropna()
+    payments = payments.dropna(subset=['payment_date'])
     payments = payments.drop_duplicates(subset="payment_id")
     return payments.assign(
         month=payments["payment_date"].dt.to_period("M").dt.to_timestamp(),
@@ -25,7 +25,7 @@ def summarise_by_store_month(payments: pd.DataFrame) -> pd.DataFrame:
 
 def clean_targets(targets: pd.DataFrame) -> pd.DataFrame:
     """Turn finance's file into store_id, month and target_gbp."""
-    store_id = targets["store"].str.extract(r"Store (\d)")[0]
+    store_id = targets["store"].str.extract(r"(\d+)")[0]
     month_start = pd.to_datetime(targets["month_start"])
     return pd.DataFrame({
         "store_id": pd.to_numeric(store_id).astype("Int64"),

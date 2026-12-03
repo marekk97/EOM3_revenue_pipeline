@@ -10,6 +10,7 @@ from pipeline.extract import extract_payments, extract_targets
 from pipeline.load import load_table
 from pipeline.settings import REPORT_END, REPORT_START, SCHEMA, TABLE
 from pipeline.transform import add_targets, clean_payments, clean_targets, summarise_by_store_month
+from datetime import datetime
 
 
 def main() -> None:
