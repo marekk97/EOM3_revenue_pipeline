@@ -1,11 +1,11 @@
 # Incident note: store revenue pipeline
 
-**Your name:**
-**Date:**
+**Your name: Marek**
+**Date: 03/12/2026**
 
 ## Summary
 
-In two or three sentences: what was wrong with the report, and what state is it in now?
+The pipeline had errors in terms of date ranges, datetime formatting, extracting payments, not dropping duplicates and dropping rows with NAs in unreturned items.
 
 ## Faults found
 
@@ -33,7 +33,7 @@ In two or three sentences: what was wrong with the report, and what state is it 
 
 ### Fault 4
 
-- **Symptom:** extracting the payments data resulted in 
+- **Symptom:** Targets were not matched
 - **Root cause:** clean_targets wrongly parsed the store id
 - **Fix:** changed the regex to detect one or more digits and turn it to integer
 - **Prevention:** Design regex with multiple formats in mind
@@ -59,7 +59,12 @@ Paste the last lines that `python run_pipeline.py` prints on its second run, and
 from `pytest`.
 
 ```
-(paste here)
+Loaded 6 rows into mz_store_monthly_revenue
+Loaded: £60,797.86 from 14,414 payments
+Source: £60,797.86 from 14,414 payments
+Totals match the source: True
+
+=================================================== 6 passed in 2.51s ===================================================
 ```
 
 ## Anything still open
