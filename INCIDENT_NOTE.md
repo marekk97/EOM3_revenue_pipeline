@@ -39,6 +39,8 @@ Copy the block below once for every fault you fixed.
 - **Fix:** changed the regex to detect one or more digits and turn it to integer
 - **Prevention:** Design regex with multiple formats in mind
 
+ ANother fault identified in datetime conversion but not changed yet
+
 ## Checks after the fixes
 
 Paste the last lines that `python run_pipeline.py` prints on its second run, and the summary line

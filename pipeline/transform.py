@@ -29,7 +29,7 @@ def clean_targets(targets: pd.DataFrame) -> pd.DataFrame:
     month_start = pd.to_datetime(targets["month_start"])
     return pd.DataFrame({
         "store_id": pd.to_numeric(store_id).astype("Int64"),
-        "month": month_start.dt.to_period("M").dt.to_timestamp(),
+        "month": month_start.dt.to_period("M").dt.to_timestamp(), # Needs changing however do not know how
         "target_gbp": targets["target_gbp"],
     })
 
