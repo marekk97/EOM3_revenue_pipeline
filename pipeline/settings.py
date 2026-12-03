@@ -10,7 +10,7 @@ load_dotenv()                                   # reads .env into os.environ
 
 # The report covers whole months: 1 February to 30 April 2007
 REPORT_START = "2007-02-01"
-REPORT_END = "2007-04-30"
+REPORT_END = "2007-05-01"
 
 ROOT = Path(__file__).resolve().parent.parent
 TARGETS_CSV = ROOT / "data" / "targets" / "store_targets_2007.csv"
