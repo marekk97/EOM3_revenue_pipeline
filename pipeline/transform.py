@@ -25,11 +25,15 @@ def summarise_by_store_month(payments: pd.DataFrame) -> pd.DataFrame:
 
 def clean_targets(targets: pd.DataFrame) -> pd.DataFrame:
     """Turn finance's file into store_id, month and target_gbp."""
-    store_id = targets["store"].str.extract(r"(\d+)")[0]
-    month_start = pd.to_datetime(targets["month_start"])
+    targets["store_id"] = targets["store"].str.extract(r"(\d+)")[0]
+    targets['month_start'] = pd.to_datetime(targets["month_start"], format="%d/%m/%Y").dt.to_period("M").dt.to_timestamp()
+    targets["submitted"] = pd.to_datetime(targets["submitted"])
+    targets = targets.sort_values("submitted", ascending=False).drop_duplicates(
+    subset=["store_id", "month_start"], keep="first"
+)
     return pd.DataFrame({
-        "store_id": pd.to_numeric(store_id).astype("Int64"),
-        "month": month_start.dt.to_period("M").dt.to_timestamp(), # Needs changing however do not know how
+        "store_id": pd.to_numeric(targets["store_id"]).astype("Int64"),
+        "month": targets["month_start"],
         "target_gbp": targets["target_gbp"],
     })
 

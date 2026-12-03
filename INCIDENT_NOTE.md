@@ -9,7 +9,6 @@ In two or three sentences: what was wrong with the report, and what state is it 
 
 ## Faults found
 
-Copy the block below once for every fault you fixed.
 
 ### Fault 1
 
@@ -39,7 +38,20 @@ Copy the block below once for every fault you fixed.
 - **Fix:** changed the regex to detect one or more digits and turn it to integer
 - **Prevention:** Design regex with multiple formats in mind
 
- ANother fault identified in datetime conversion but not changed yet
+### Fault 5
+
+- **Symptom:** no targets displayed
+- **Root cause:** clean_targets wrongly converted the month format
+- **Fix:** changed the function for converting format in clean_targets
+- **Prevention:** Use single datetime format or always check formats
+
+### Fault 6
+Reminder: we resubmitted store 2's April target on 10 April. The later submission replaces the earlier one.
+- **Symptom:** The message: 'Reminder: we resubmitted store 2's April target on 10 April. The later submission replaces the earlier one.' suggested two records, which showed to be true after month was cleaned and targets merged resulting in inflated revenue and additional row.
+- **Root cause:** There were two different targets for April.
+- **Fix:** modified the clean_targets function to drop duplicates with same month and store id, keeping the latest date
+- **Prevention:** Use single datetime format or always check formats
+
 
 ## Checks after the fixes
 
